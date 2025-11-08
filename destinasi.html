@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Destinasi - Wisata Negara Swiss</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- ===== Navbar ===== -->
+  <nav class="bg-blue-600 text-white shadow-md">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <!-- Logo -->
+      <a href="index.html" class="font-bold text-xl">🌏 Wisata Negara Swiss</a>
+
+      <!-- Menu Desktop -->
+      <ul class="hidden md:flex space-x-6 font-medium">
+        <li><a href="index.html" class="hover:text-yellow-300 transition">Beranda</a></li>
+        <li><a href="daftar.html" class="hover:text-yellow-300 transition">Destinasi</a></li>
+        <li><a href="galeri.html" class="hover:text-yellow-300 transition">Galeri</a></li>
+        <li><a href="kontak.html" class="hover:text-yellow-300 transition">Kontak</a></li>
+      </ul>
+
+      <!-- Tombol Hamburger -->
+      <button id="menu-btn" class="block md:hidden focus:outline-none">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="menu" class="hidden md:hidden bg-blue-700">
+      <ul class="flex flex-col items-center space-y-3 py-4">
+        <li><a href="index.html" class="hover:text-yellow-300">Beranda</a></li>
+        <li><a href="daftar.html" class="hover:text-yellow-300">Destinasi</a></li>
+        <li><a href="galeri.html" class="hover:text-yellow-300">Galeri</a></li>
+        <li><a href="kontak.html" class="hover:text-yellow-300">Kontak</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== Header ===== -->
+  <header class="bg-blue-500 text-white py-6 text-center font-bold text-2xl shadow-inner">
+    Daftar Destinasi Wisata
+  </header>
+
+  <!-- ===== Main Content ===== -->
+  <main class="container mx-auto py-8 grid md:grid-cols-3 sm:grid-cols-2 gap-6 px-4">
+
+    <!-- Card 1 -->
+    <div class="bg-white p-4 rounded shadow hover:shadow-lg transition">
+      <img src="img/gunung swiss.jpg" alt="Gunung Indah" class="rounded mb-2 w-full h-48 object-cover">
+      <h2 class="font-bold text-lg text-blue-700">Gunung Indah</h2>
+      <p class="text-gray-600">Di antara kabut yang menari dan angin yang berbisik, Gunung Indah berdiri megah memeluk langit. Setiap langkah menuju 
+        puncak adalah perjalanan menuju kedamaian, dan setiap pandangan adalah cerita tentang keagungan alam.</p>
+      <a href="detail.html" class="inline-block mt-3 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Lihat Detail</a>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="bg-white p-4 rounded shadow hover:shadow-lg transition">
+      <img src="img/air terjun swiss.jpg" alt="Pantai Pasir Putih" class="rounded mb-2 w-full h-48 object-cover">
+      <h2 class="font-bold text-lg text-blue-700">air terjun segar</h2>
+      <p class="text-gray-600">Kunjungi Air Terjun Segar dan rasakan kesejukan alam yang menenangkan jiwa. Cocok untuk bersantai, berfoto, atau menikmati piknik bersama keluarga.</p>
+      <a href="detail.html" class="inline-block mt-3 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Lihat Detail</a>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="bg-white p-4 rounded shadow hover:shadow-lg transition">
+      <img src="img/danau swiss.jpg" alt="Air Terjun Segar" class="rounded mb-2 w-full h-48 object-cover">
+      <h2 class="font-bold text-lg text-blue-700">danau swiss yang menajubkan</h2>
+      <p class="text-gray-600">tempat di mana air berkilau memantulkan langit biru dan udara segar menyapa setiap hembusan napas. Cocok untuk liburan keluarga, berkemah, atau sekadar menikmati senja yang memukau.</p>
+      <a href="detail.html" class="inline-block mt-3 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Lihat Detail</a>
+    </div>
+    <!-- Card 4 -->
+<div class="bg-white p-4 rounded shadow hover:shadow-lg transition">
+  <img src="img/gunung alpen swiss.jpg" alt="Pegunungan Alpen" class="rounded mb-2 w-full h-48 object-cover">
+  <h2 class="font-bold text-lg text-blue-700">Pegunungan Alpen</h2>
+  <p class="text-gray-600">Rasakan sensasi mendaki Pegunungan Alpen yang megah, menikmati udara segar dan panorama salju yang memukau. Tempat sempurna untuk petualangan dan fotografi alam.</p>
+  <a href="detail.html" class="inline-block mt-3 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Lihat Detail</a>
+</div>
+
+<!-- Card 5 -->
+<div class="bg-white p-4 rounded shadow hover:shadow-lg transition">
+  <img src="img/desa zermatt.jpg" alt="Desa Zermatt" class="rounded mb-2 w-full h-48 object-cover">
+  <h2 class="font-bold text-lg text-blue-700">Desa Zermatt</h2>
+  <p class="text-gray-600">Desa yang tenang dan cantik ini berada di kaki Matterhorn. Nikmati suasana pedesaan, jalan setapak klasik, dan pemandangan gunung yang menakjubkan.</p>
+  <a href="detail.html" class="inline-block mt-3 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Lihat Detail</a>
+</div>
+
+<!-- Card 6 -->
+<div class="bg-white p-4 rounded shadow hover:shadow-lg transition">
+  <img src="img/kota zuritch.jpg" alt="Kota Zurich" class="rounded mb-2 w-full h-48 object-cover">
+  <h2 class="font-bold text-lg text-blue-700">Kota Zurich</h2>
+  <p class="text-gray-600">Jelajahi Kota Zurich yang modern namun kaya sejarah. Nikmati kombinasi arsitektur klasik dan modern, danau yang indah, serta pusat perbelanjaan yang ramai.</p>
+  <a href="detail.html" class="inline-block mt-3 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Lihat Detail</a>
+</div>
+
+<!-- Card 7 -->
+<div class="bg-white p-4 rounded shadow hover:shadow-lg transition">
+  <img src="img/danau lucerne.jpg" alt="Danau Lucerne" class="rounded mb-2 w-full h-48 object-cover">
+  <h2 class="font-bold text-lg text-blue-700">Danau Lucerne</h2>
+  <p class="text-gray-600">Nikmati pemandangan menakjubkan Danau Lucerne dengan air yang jernih dan pegunungan di sekitarnya. Cocok untuk berperahu, bersantai, dan berfoto alam.</p>
+  <a href="detail.html" class="inline-block mt-3 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Lihat Detail</a>
+</div>
+
+<!-- Card 8 -->
+<div class="bg-white p-4 rounded shadow hover:shadow-lg transition">
+  <img src="img/kastil chillon.jpg" alt="Kastil Chillon" class="rounded mb-2 w-full h-48 object-cover">
+  <h2 class="font-bold text-lg text-blue-700">Kastil Chillon</h2>
+  <p class="text-gray-600">Kastil bersejarah di tepi Danau Geneva ini menawarkan arsitektur klasik abad pertengahan. Cocok untuk wisata sejarah dan fotografi.</p>
+  <a href="detail.html" class="inline-block mt-3 bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Lihat Detail</a>
+</div>
+
+
+    <!-- Tambahkan destinasi lain di sini -->
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="bg-blue-600 text-white text-center py-3 mt-8">
+    &copy; 2025 Wisata Daerahku. Semua hak dilindungi.
+  </footer>
+
+  <!-- ===== Script Navbar Responsif ===== -->
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu');
+    menuBtn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+  </script>
+
+</body>
+</html>

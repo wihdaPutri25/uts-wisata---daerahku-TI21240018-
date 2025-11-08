@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wisata Daerahku</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="font-sans bg-gray-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-blue-600 text-white py-4 shadow-md">
+    <div class="container mx-auto flex justify-between items-center px-4">
+      <h1 class="text-2xl font-bold tracking-wide">🌄 Wisata Daerahku</h1>
+      <nav class="space-x-6 text-lg">
+        <a href="index.html" class="hover:underline">Beranda</a>
+        <a href="destinasi.html" class="hover:underline">Destinasi</a>
+        <a href="detail.html" class="hover:underline"> Detai</a>
+        <a href="galeri.html" class="hover:underline">Galeri</a>
+        <a href="kontak.html" class="hover:underline">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative h-[500px] flex items-center justify-center text-center text-white bg-cover bg-center" 
+           style="background-image: url('img/wisata\ negara\ swiss.jpg');">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/60 to-black/40"></div>
+    <div class="relative z-10 max-w-2xl px-6">
+      <h2 class="text-4xl md:text-5xl font-extrabold mb-4 drop-shadow-lg">
+        Selamat Datang di Wisata Negara Swiss
+      </h2>
+      <p class="text-lg md:text-xl leading-relaxed">
+        Temukan keindahan alam, budaya, dan makanan khas yang menakjubkan dari Negara Swiss!
+      </p>
+    </div>
+  </section>
+
+  <!-- Kategori Wisata -->
+  <section class="py-16">
+    <div class="container mx-auto px-6">
+      <h3 class="text-3xl font-bold text-center mb-10 text-blue-700">Kategori Wisata</h3>
+      <div class="grid md:grid-cols-3 gap-8">
+        
+        <!-- Wisata Alam -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+          <img src="img/wisata negara swiss.jpg" alt="Wisata Alam" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <h4 class="text-xl font-semibold mb-2 text-blue-600">Wisata Alam</h4>
+            <p class="text-gray-600">Nikmati keindahan pegunungan, danau, serta air terjun yang menenangkan jiwa.</p>
+          </div>
+        </div>
+
+        <!-- Wisata Budaya -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+          <img src="img/budaya khas swiss.jpg" alt="Wisata Budaya" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <h4 class="text-xl font-semibold mb-2 text-blue-600">Wisata Budaya</h4>
+            <p class="text-gray-600">Jelajahi kekayaan tradisi, seni, dan kearifan lokal masyarakat Swiss.</p>
+          </div>
+        </div>
+
+        <!-- Wisata Kuliner -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+          <img src="img/makanan khas swiss.jpg" alt="Wisata Kuliner" class="w-full h-48 object-cover">
+          <div class="p-5">
+            <h4 class="text-xl font-semibold mb-2 text-blue-600">Wisata Kuliner</h4>
+            <p class="text-gray-600">Rasakan cita rasa khas Swiss seperti cokelat, keju, dan hidangan tradisionalnya.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-700 text-white py-5 text-center">
+    <p>&copy; 2025 <strong>Wisata Daerahku</strong> | Temukan kami di 
+      <a href="#" class="underline hover:text-gray-200">Instagram</a> & 
+      <a href="#" class="underline hover:text-gray-200">Facebook</a>
+    </p>
+  </footer>
+
+</body>
+</html>

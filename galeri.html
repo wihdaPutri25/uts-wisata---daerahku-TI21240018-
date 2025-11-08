@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Wisata Swiss</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Overlay nama tempat saat hover */
+    .overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      padding: 0.5rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-bottom-left-radius: 0.5rem;
+      border-bottom-right-radius: 0.5rem;
+    }
+
+    .photo-card:hover .overlay {
+      opacity: 1;
+    }
+
+    .photo-card img {
+      transition: transform 0.3s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body class="bg-gray-100">
+
+  <header class="bg-blue-600 text-white py-4 text-center text-xl font-bold">Galeri Wisata Swiss</header>
+
+  <main class="container mx-auto py-8 px-4">
+    <button id="toggleBtn" class="bg-blue-500 text-white px-4 py-2 rounded mb-6 transition duration-300 hover:bg-blue-600">
+      Tampilkan Semua
+    </button>
+
+    <!-- Flexbox container responsive -->
+    <div id="galeri" class="flex flex-wrap justify-center gap-4">
+      <!-- Photo Card -->
+      <div class="photo-card relative w-full sm:w-1/2 md:w-1/3 lg:w-1/4 h-48 rounded overflow-hidden shadow-lg hidden">
+        <img src="img/gunung swiss.jpg" alt="Gunung Indah" class="w-full h-full object-cover">
+        <div class="overlay">Gunung Indah</div>
+      </div>
+
+      <div class="photo-card relative w-full sm:w-1/2 md:w-1/3 lg:w-1/4 h-48 rounded overflow-hidden shadow-lg hidden">
+        <img src="img/air terjun swiss.jpg" alt="Air Terjun Segar" class="w-full h-full object-cover">
+        <div class="overlay">Air Terjun Segar</div>
+      </div>
+
+      <div class="photo-card relative w-full sm:w-1/2 md:w-1/3 lg:w-1/4 h-48 rounded overflow-hidden shadow-lg hidden">
+        <img src="img/danau swiss.jpg" alt="Danau Swiss" class="w-full h-full object-cover">
+        <div class="overlay">Danau Swiss yang Menakjubkan</div>
+      </div>
+
+      <div class="photo-card relative w-full sm:w-1/2 md:w-1/3 lg:w-1/4 h-48 rounded overflow-hidden shadow-lg hidden">
+        <img src="img/gunung alpen swiss.jpg" alt="Pegunungan Alpen" class="w-full h-full object-cover">
+        <div class="overlay">Pegunungan Alpen</div>
+      </div>
+
+      <div class="photo-card relative w-full sm:w-1/2 md:w-1/3 lg:w-1/4 h-48 rounded overflow-hidden shadow-lg hidden">
+        <img src="img/desa zermatt.jpg" alt="Desa Zermatt" class="w-full h-full object-cover">
+        <div class="overlay">Desa Zermatt</div>
+      </div>
+
+      <div class="photo-card relative w-full sm:w-1/2 md:w-1/3 lg:w-1/4 h-48 rounded overflow-hidden shadow-lg hidden">
+        <img src="img/kota zuritch.jpg" alt="Kota Zurich" class="w-full h-full object-cover">
+        <div class="overlay">Kota Zurich</div>
+      </div>
+
+      <div class="photo-card relative w-full sm:w-1/2 md:w-1/3 lg:w-1/4 h-48 rounded overflow-hidden shadow-lg hidden">
+        <img src="img/danau lucerne.jpg" alt="Danau Lucerne" class="w-full h-full object-cover">
+        <div class="overlay">Danau Lucerne</div>
+      </div>
+
+      <div class="photo-card relative w-full sm:w-1/2 md:w-1/3 lg:w-1/4 h-48 rounded overflow-hidden shadow-lg hidden">
+        <img src="img/kastil chillon.jpg" alt="Kastil Chillon" class="w-full h-full object-cover">
+        <div class="overlay">Kastil Chillon</div>
+      </div>
+
+      <div class="photo-card relative w-full sm:w-1/2 md:w-1/3 lg:w-1/4 h-48 rounded overflow-hidden shadow-lg hidden">
+        <img src="img/titlis.jpg" alt="Mount Titlis" class="w-full h-full object-cover">
+        <div class="overlay">Mount Titlis</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const toggleBtn = document.getElementById('toggleBtn');
+    const photos = document.querySelectorAll('.photo-card');
+
+    toggleBtn.addEventListener('click', () => {
+      const anyHidden = Array.from(photos).some(photo => photo.classList.contains('hidden'));
+      photos.forEach(photo => {
+        if(anyHidden){
+          photo.classList.remove('hidden');
+        } else {
+          photo.classList.add('hidden');
+        }
+      });
+      toggleBtn.textContent = anyHidden ? 'Sembunyikan' : 'Tampilkan Semua';
+    });
+  </script>
+
+</body>
+</html>

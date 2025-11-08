@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak & Ulasan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  <header class="bg-blue-600 text-white py-4 text-center font-bold text-xl">
+    Kontak & Ulasan
+  </header>
+
+  <main class="container mx-auto py-8 px-4">
+    <form id="formKontak" class="bg-white p-6 sm:p-8 shadow rounded max-w-lg mx-auto">
+      <label class="block mb-2 font-medium">Nama:</label>
+      <input id="nama" type="text" class="border p-2 w-full mb-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+
+      <label class="block mb-2 font-medium">Email:</label>
+      <input id="email" type="email" class="border p-2 w-full mb-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+
+      <label class="block mb-2 font-medium">Pesan:</label>
+      <textarea id="pesan" class="border p-2 w-full mb-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea>
+
+      <label class="block mb-2 font-medium">Rating (1–5):</label>
+      <input id="rating" type="number" min="1" max="5" class="border p-2 w-20 mb-3 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+
+      <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+        Kirim
+      </button>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById('formKontak').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Ambil nilai input
+      const nama = document.getElementById('nama').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const pesan = document.getElementById('pesan').value.trim();
+      const rating = parseInt(document.getElementById('rating').value);
+
+      // Validasi
+      if(!nama || !email || !pesan || !rating){
+        alert("Semua field wajib diisi!");
+        return;
+      }
+
+      if(!email.includes("@") || !email.includes(".")){
+        alert("Email tidak valid!");
+        return;
+      }
+
+      if(rating < 1 || rating > 5){
+        alert("Rating harus antara 1 sampai 5!");
+        return;
+      }
+
+      // Jika lolos validasi
+      alert("Terima kasih atas ulasan Anda!");
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>

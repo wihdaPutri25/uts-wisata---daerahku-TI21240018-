@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Detail Destinasi — Kota Zürich, Swiss</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .photo-thumb { transition: transform .18s ease, box-shadow .18s ease; }
+    .photo-thumb:hover { transform: translateY(-6px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+    .weather-icon { font-size: 1.8rem; }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+  <main class="max-w-5xl mx-auto p-4 sm:p-6">
+    <header class="mb-6">
+      <a href="destinasi.html" class="text-sm text-sky-600 hover:underline">&larr; Kembali ke daftar destinasi</a>
+      <h1 id="place-name" class="mt-2 text-3xl font-extrabold text-sky-800">Kota Zürich, Swiss</h1>
+      <p class="text-sm text-slate-500 mt-1">Lokasi: Zürich, Swiss (47.3769° N, 8.5417° E)</p>
+    </header>
+
+    <!-- Bagian utama -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+      <!-- Kolom kiri: foto dan tombol -->
+      <div class="md:col-span-2">
+        <!-- Foto utama -->
+        <img id="main-photo"
+          src="img/kota zuritch.jpg"
+          alt="Pemandangan Kota Zürich"
+          class="w-full h-64 object-cover rounded-lg shadow mb-3">
+
+        <div class="flex items-center gap-3 mb-3">
+          <button id="toggle-photos" class="px-3 py-1.5 bg-sky-600 text-white rounded shadow hover:bg-sky-700">Tampilkan Semua</button>
+          <button id="open-map" class="px-3 py-1.5 border border-slate-200 rounded hover:bg-slate-100">Lihat di Peta</button>
+          <button id="weather-btn" class="ml-auto px-3 py-1.5 bg-amber-500 text-white rounded hover:bg-amber-600 flex items-center gap-2">
+            <span class="weather-icon" id="weather-icon">☀️</span>
+            <span id="weather-text">Cuaca</span>
+          </button>
+        </div>
+
+        <!-- Galeri -->
+        <div id="gallery" class="grid grid-cols-2 sm:grid-cols-4 gap-3 hidden">
+          <img src="https://images.unsplash.com/photo-1603034992573-16b1a64de70b?q=80&w=800&auto=format&fit=crop"
+               alt="Zürich Old Town" class="photo-thumb w-full h-32 object-cover rounded cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1590413901527-6e4b6f6b4d3e?q=80&w=800&auto=format&fit=crop"
+               alt="Danau Zürich" class="photo-thumb w-full h-32 object-cover rounded cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1577495508048-b635879837f1?q=80&w=800&auto=format&fit=crop"
+               alt="Jalanan Zürich" class="photo-thumb w-full h-32 object-cover rounded cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?q=80&w=800&auto=format&fit=crop"
+               alt="Bangunan klasik Zürich" class="photo-thumb w-full h-32 object-cover rounded cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1528901166007-3784c7dd3653?q=80&w=800&auto=format&fit=crop"
+               alt="Sungai Limmat Zürich" class="photo-thumb w-full h-32 object-cover rounded cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1601582583963-d5a44796c2f1?q=80&w=800&auto=format&fit=crop"
+               alt="Pemandangan malam Zürich" class="photo-thumb w-full h-32 object-cover rounded cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1523861751938-4b46d13466e4?q=80&w=800&auto=format&fit=crop"
+               alt="Danau Zürich dari atas" class="photo-thumb w-full h-32 object-cover rounded cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1529353518104-d3c3eb49e1a9?q=80&w=800&auto=format&fit=crop"
+               alt="Gedung opera Zürich" class="photo-thumb w-full h-32 object-cover rounded cursor-pointer">
+        </div>
+      </div>
+
+      <!-- Kolom kanan -->
+      <aside class="bg-white p-4 rounded-lg shadow">
+        <h2 class="text-lg font-semibold mb-2">Tentang Zürich</h2>
+        <p class="text-sm text-slate-700 leading-relaxed mb-3">
+          Zürich adalah kota terbesar di Swiss yang terkenal sebagai pusat keuangan, seni, dan budaya. Dikelilingi oleh pegunungan Alpen dan Danau Zürich, kota ini menawarkan keseimbangan sempurna antara kemodernan dan keindahan alam. Pengunjung dapat menikmati jalan-jalan di kawasan Old Town, berlayar di danau, mengunjungi museum, dan mencicipi cokelat khas Swiss. Zürich juga dikenal sebagai kota dengan kualitas hidup tertinggi di dunia.
+        </p>
+
+        <dl class="text-sm text-slate-600 divide-y divide-slate-100 mb-4">
+          <div class="py-2 flex justify-between">
+            <dt>Negara</dt><dd>Swiss</dd>
+          </div>
+          <div class="py-2 flex justify-between">
+            <dt>Zona waktu</dt><dd>GMT+1 / CET</dd>
+          </div>
+          <div class="py-2 flex justify-between">
+            <dt>Bahasa</dt><dd>Jerman, Inggris</dd>
+          </div>
+        </dl>
+
+        <!-- Kalkulator biaya -->
+        <div>
+          <h3 class="font-semibold mb-2">Kalkulator Estimasi Biaya Perjalanan</h3>
+          <form id="cost-form" class="space-y-2">
+            <label class="block text-xs">Jarak (km)</label>
+            <input id="distance" type="number" min="0" step="0.1" required
+                   class="w-full px-3 py-2 border rounded" placeholder="Masukkan jarak (km)">
+            <label class="block text-xs">Moda transportasi</label>
+            <select id="transport" class="w-full px-3 py-2 border rounded">
+              <option value="car">Mobil (Rp 3.000/km)</option>
+              <option value="bus">Bus (Rp 2.000/km)</option>
+              <option value="motor">Motor (Rp 1.500/km)</option>
+            </select>
+
+            <div class="flex gap-2">
+              <button type="submit" class="px-3 py-2 bg-emerald-600 text-white rounded hover:bg-emerald-700">Hitung</button>
+              <button type="button" id="reset-cost" class="px-3 py-2 border rounded hover:bg-slate-100">Reset</button>
+            </div>
+          </form>
+
+          <div id="cost-result" class="mt-3 p-3 bg-slate-50 rounded border text-sm hidden"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Modal Peta -->
+    <div id="map-modal" class="fixed inset-0 bg-black/40 hidden items-center justify-center p-4 transition-opacity duration-300">
+      <div class="bg-white rounded-lg overflow-hidden w-full max-w-3xl shadow-lg">
+        <div class="flex justify-between items-center p-3 border-b">
+          <h4 class="font-semibold">Lokasi Kota Zürich</h4>
+          <button id="close-map" class="text-slate-600 px-3 py-1 rounded hover:bg-slate-100">Tutup</button>
+        </div>
+        <div class="p-3">
+          <iframe
+            width="100%" height="420"
+            style="border:0"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=47.3769,8.5417&z=12&output=embed"
+            title="Peta Kota Zürich"
+            class="border rounded"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <footer class="mt-8 text-xs text-slate-500 text-center">
+      © 2025 Wisata Daerahku | Data cuaca acak untuk simulasi | Kalkulator biaya contoh estimasi perjalanan
+    </footer>
+  </main>
+
+  <!-- JavaScript -->
+  <script>
+    // ====== Toggle Galeri ======
+    const toggleBtn = document.getElementById('toggle-photos');
+    const gallery = document.getElementById('gallery');
+    const mainPhoto = document.getElementById('main-photo');
+
+    toggleBtn.addEventListener('click', () => {
+      gallery.classList.toggle('hidden');
+      toggleBtn.textContent = gallery.classList.contains('hidden')
+        ? 'Tampilkan Semua' : 'Sembunyikan';
+    });
+
+    // Klik thumbnail → ubah foto utama
+    document.querySelectorAll('#gallery img').forEach(img => {
+      img.addEventListener('click', () => { mainPhoto.src = img.src; });
+    });
+
+    // ====== Cuaca Acak ======
+    const weatherBtn = document.getElementById('weather-btn');
+    const weatherText = document.getElementById('weather-text');
+    const weatherIcon = document.getElementById('weather-icon');
+    const weatherOptions = [
+      { icon: '☀️', label: 'Cerah' },
+      { icon: '⛅', label: 'Berawan' },
+      { icon: '🌧️', label: 'Hujan ringan' },
+      { icon: '⛈️', label: 'Badai petir' },
+      { icon: '🌫️', label: 'Berkabut' }
+    ];
+    weatherBtn.addEventListener('click', () => {
+      const w = weatherOptions[Math.floor(Math.random() * weatherOptions.length)];
+      weatherIcon.textContent = w.icon;
+      weatherText.textContent = w.label;
+    });
+
+    // ====== Kalkulator Biaya ======
+    const rates = { car: 3000, bus: 2000, motor: 1500 };
+    const costForm = document.getElementById('cost-form');
+    const costResult = document.getElementById('cost-result');
+    const resetCost = document.getElementById('reset-cost');
+
+    const formatRupiah = n =>
+      'Rp ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+    costForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const distance = parseFloat(document.getElementById('distance').value);
+      const transport = document.getElementById('transport').value;
+      if (isNaN(distance) || distance <= 0) return alert('Masukkan jarak yang benar.');
+      const rate = rates[transport];
+      const base = distance * rate;
+      const extra = base * 0.1;
+      const total = base + extra;
+      costResult.innerHTML = `
+        <p><strong>Rincian Biaya:</strong></p>
+        <p>Jarak: ${distance} km</p>
+        <p>Tarif per km: ${formatRupiah(rate)}</p>
+        <p>Biaya dasar: ${formatRupiah(base)}</p>
+        <p>Tambahan (10%): ${formatRupiah(extra)}</p>
+        <p class="font-semibold mt-2">Total Estimasi: ${formatRupiah(total)}</p>
+      `;
+      costResult.classList.remove('hidden');
+    });
+
+    resetCost.addEventListener('click', () => {
+      costResult.classList.add('hidden');
+      document.getElementById('distance').value = '';
+    });
+
+    // ====== Peta Modal ======
+    const openMap = document.getElementById('open-map');
+    const closeMap = document.getElementById('close-map');
+    const mapModal = document.getElementById('map-modal');
+
+    openMap.addEventListener('click', () => {
+      mapModal.classList.remove('hidden');
+      mapModal.classList.add('flex');
+    });
+    closeMap.addEventListener('click', () => {
+      mapModal.classList.add('hidden');
+      mapModal.classList.remove('flex');
+    });
+  </script>
+</body>
+</html>
